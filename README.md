@@ -5,9 +5,9 @@ Personal site. Static, no build step, no dependencies.
 ```
 index.html    all content
 styles.css    design system, layout, print rules
-main.js       theme switch, scroll behavior, three widgets
+main.js       intro reveal, theme switch, scroll behavior, three widgets
 preview.png   1200x630 social card
-brij.jpg      portrait in the opening, 640x800
+brij.jpg      portrait in the hero, 640x800
 ```
 
 Live at [bpatel1121.github.io](https://bpatel1121.github.io).
@@ -38,20 +38,13 @@ against its own background.
   window lengths, N=100 stocks, copied from `results/qsweep.csv` in the
   learned-covariance-shrinkage repo. Rerun that repo and paste the rows back in to update.
 
-**Figures.** Numbered by a CSS counter in page order, so adding or moving a `<figure
-class="fig">` renumbers the rest. No figure number is typed by hand.
-
-**Type.** STIX Two Text for prose and headings, Fira Sans for labels, tables and chart
-text, both from Google Fonts. Inline code uses the reader's system monospace.
-
-**Cache busting.** Assets load as `styles.css?v=3` and `main.js?v=3`. GitHub Pages
+**Cache busting.** Assets load as `styles.css?v=4` and `main.js?v=4`. GitHub Pages
 caches CSS and JS for ten minutes, which can leave a stale stylesheet against fresh
 HTML. Bump both numbers when either file changes.
 
-**Motion.** The page settles once on load and gives a little at the scroll edges; both
-switch off under `prefers-reduced-motion`. Nothing fades in on scroll. With JavaScript
-disabled the page is fully visible and each chart falls back to a sentence with its
-numbers, via the `<noscript>` block in `index.html`.
+**Motion.** Intro reveal, scroll-edge bounce, and section fades all switch off under
+`prefers-reduced-motion`, and the page degrades to fully visible with JavaScript
+disabled via the `<noscript>` block in `index.html`.
 
 **Social card.** `og:image` and `twitter:image` point at `preview.png` by absolute
 URL, which scrapers require, so the domain is hard-coded. Update those tags plus
