@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Brij Patel · Physics &amp; Applied Mathematics, UC Berkeley</title>
+<title>Brij Patel, physics and applied math at UC Berkeley</title>
 <meta name="description" content="Brij Patel. Physics and applied mathematics at UC Berkeley. Randomized numerical linear algebra, systematic trading research, and applied LLM systems.">
 <meta name="theme-color" content="#0b0b0d">
 
@@ -24,22 +24,17 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..600;1,6..72,200..500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=2">
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&family=Fira+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=3">
 <noscript><style>
-.reveal,.anim{opacity:1!important;transform:none!important}
 html.is-booting #rubber,html.is-booting .nav{opacity:1!important;transform:none!important}
-.hero__name .w>i{transform:none!important}
-.hero__eyebrow::before{transform:scaleX(1)!important}
-.hero__glow{opacity:.85!important}
-.kelly__svg,.kelly__controls,.fig__legend{display:none}
+.kelly__svg,.kelly__controls,.kappa__ctl,.kappa__svg,.shrink__svg,.fig__legend,.kelly__read{display:none}
 .kelly__nojs{display:block!important}
 </style></noscript>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230b0b0d'/><text y='.9em' x='.5em' font-size='62' text-anchor='middle' font-family='Georgia,serif' fill='%23d8a657'>B</text></svg>">
 </head>
 <body>
 
-<div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="nav" id="nav">
@@ -64,67 +59,55 @@ html.is-booting #rubber,html.is-booting .nav{opacity:1!important;transform:none!
 <div id="rubber">
 <main id="main">
 
-<!-- ───────────────────────── HERO ───────────────────────── -->
+<!-- ───────────────────────── OPENING ───────────────────────── -->
 <section class="hero" id="top">
-  <div class="hero__glow" aria-hidden="true"></div>
-  <div class="wrap hero__inner">
-    <p class="hero__eyebrow anim" style="--d:0">Berkeley, California</p>
-    <h1 class="hero__name" aria-label="Brij Patel"><span class="w" style="--d:1" aria-hidden="true"><i>Brij</i></span> <span class="w" style="--d:2" aria-hidden="true"><i>Patel</i></span></h1>
-    <p class="hero__role anim" style="--d:3">
-      <span>Physics &amp; Applied Mathematics</span><span class="sep">·</span><span>UC&nbsp;Berkeley</span>
-    </p>
-    <p class="hero__blurb anim" style="--d:4">
-      I work on randomized numerical linear algebra for neural&#8209;network optimization,
-      making ill&#8209;conditioned solves behave in float32 rather than diverging
-      mid&#8209;training. Away from the research I build retrieval systems, data pipelines,
-      and backtests, where the hard part is catching the errors that do not announce
-      themselves.
-    </p>
-    <div class="hero__cta anim" style="--d:5">
-      <a class="btn btn--primary" href="#research">See the work</a>
-      <a class="btn" href="mailto:brijpatel2106012@gmail.com">Get in touch</a>
+  <div class="wrap">
+    <div class="hero__cols">
+      <div class="hero__text">
+        <h1 class="hero__name">Brij Patel</h1>
+        <p class="hero__lead">I studied physics and applied math at UC&nbsp;Berkeley. My research
+        is on <a href="#research">randomized numerical linear algebra</a> for training neural
+        networks, which mostly means making ill&#8209;conditioned solves behave in float32
+        instead of diverging mid&#8209;training.</p>
+        <p>Away from the research I build backtests, data pipelines, and retrieval systems. The
+        most recent project is <a href="#covariance">a small network that learns to clean
+        covariance matrices</a> and beats Ledoit&#8209;Wolf shrinkage by about 2% out of sample.
+        Before that came <a href="#factors">a factor research engine designed around lookahead
+        bias</a> and <a href="#experience">a reporting pipeline</a> that was checked against
+        5,418 known values before anyone relied on it. In all of them the hard part is catching
+        the errors that do not announce themselves.</p>
+      </div>
+      <img class="hero__photo" src="brij.jpg" width="640" height="800" alt="Brij Patel">
     </div>
-  </div>
-  <div class="hero__cue anim" style="--d:6" aria-hidden="true"><span></span></div>
-</section>
-
-<!-- ───────────────────────── AT A GLANCE ───────────────────────── -->
-<section class="strip reveal" aria-label="At a glance">
-  <div class="wrap strip__grid">
-    <div class="strip__item">
-      <p class="label">Now</p>
-      <p>Undergraduate researcher, <em>randomized preconditioning</em> for neural&#8209;network optimization</p>
-    </div>
-    <div class="strip__item">
-      <p class="label">Graduating</p>
-      <p>Dual B.A. Physics &amp; Applied Mathematics, UC&nbsp;Berkeley <span class="dim">· Dec&nbsp;2026</span></p>
-    </div>
-    <div class="strip__item">
-      <p class="label">Looking for</p>
-      <p>Numerical computing, quantitative research, and applied LLM systems</p>
-    </div>
+    <dl class="skills facts">
+      <div><dt>Now</dt><dd>Research on randomized preconditioning for neural&#8209;network optimization, advised by Gil Goldshlager</dd></div>
+      <div><dt>Degree</dt><dd>B.A. in Physics and B.A. in Applied Mathematics, UC&nbsp;Berkeley, December&nbsp;2026</dd></div>
+      <div><dt>Looking for</dt><dd>Numerical computing, quantitative research, and applied LLM systems</dd></div>
+      <div><dt>Reach me</dt><dd><a href="mailto:brijpatel2106012@gmail.com">brijpatel2106012@gmail.com</a>,
+        <a href="https://github.com/bpatel1121" target="_blank" rel="noopener">GitHub</a>,
+        <a href="https://www.linkedin.com/in/brijpatel21" target="_blank" rel="noopener">LinkedIn</a></dd></div>
+      <div><dt>Off the clock</dt><dd>Chess, anime, and <a href="#beyond">an indefensible loyalty to DeMar DeRozan</a></dd></div>
+    </dl>
   </div>
 </section>
 
 <!-- ───────────────────────── RESEARCH ───────────────────────── -->
 <section class="section" id="research">
   <div class="wrap">
-    <header class="section__head reveal">
-      <p class="section__num">01</p>
+    <header class="section__head">
       <h2 class="section__title">Research</h2>
-      <p class="section__lede">Numerical methods that hold up when the conditioning gets ugly.</p>
     </header>
 
-    <article class="entry reveal">
+    <article class="entry">
       <div class="entry__meta">
-        <p class="mono">Mar 2026 to Present</p>
+        <p class="entry__date">Mar 2026 to present</p>
         <p class="entry__org">UC Berkeley</p>
         <p class="dim">Advisor: Gil Goldshlager</p>
-        <p class="entry__stack">JAX · NumPy</p>
+        <p class="entry__stack">JAX, NumPy</p>
       </div>
       <div class="entry__body">
         <h3>Randomized Preconditioning for Neural Network Optimization</h3>
-        <p class="entry__sub">Undergraduate Researcher</p>
+        <p class="entry__sub">Researcher (undergraduate until Dec 2026)</p>
         <p>Natural&#8209;gradient methods for neural&#8209;network wavefunctions require solving
         a damped Gram&#8209;matrix system at every step. In float32 those systems are badly
         conditioned enough that the obvious approach, forming and solving the normal equations,
@@ -196,12 +179,12 @@ html.is-booting #rubber,html.is-booting .nav{opacity:1!important;transform:none!
       </div>
     </article>
 
-    <article class="entry reveal">
+    <article class="entry">
       <div class="entry__meta">
-        <p class="mono">May 2025 to Aug 2025</p>
+        <p class="entry__date">May 2025 to Aug 2025</p>
         <p class="entry__org">UC Berkeley</p>
         <p class="dim">Advisor: Dr. Leng</p>
-        <p class="entry__stack">Diffusion Models · Stochastic Control</p>
+        <p class="entry__stack">Diffusion Models, Stochastic Control</p>
       </div>
       <div class="entry__body">
         <h3>Quantum-Inspired Generative Models</h3>
@@ -222,12 +205,12 @@ html.is-booting #rubber,html.is-booting .nav{opacity:1!important;transform:none!
 </section>
 
 <!-- ───────────────────────── QUOTE I ───────────────────────── -->
-<section class="quote reveal" aria-label="Quotation">
+<section class="quote" aria-label="Quotation">
   <div class="wrap">
     <blockquote>
       <p>Your pain is the breaking of the shell that encloses your understanding. Even as the
       stone of the fruit must break, that its heart may stand in the sun, so must you know pain.</p>
-      <footer class="quote__attr mono">Kahlil Gibran <span class="dim">· <cite>On Pain</cite></span></footer>
+      <footer class="quote__attr">Kahlil Gibran, <cite>On Pain</cite></footer>
     </blockquote>
   </div>
 </section>
@@ -235,18 +218,16 @@ html.is-booting #rubber,html.is-booting .nav{opacity:1!important;transform:none!
 <!-- ───────────────────────── EXPERIENCE ───────────────────────── -->
 <section class="section" id="experience">
   <div class="wrap">
-    <header class="section__head reveal">
-      <p class="section__num">02</p>
+    <header class="section__head">
       <h2 class="section__title">Experience</h2>
-      <p class="section__lede">Shipping systems that other people depend on being right.</p>
     </header>
 
-    <article class="entry reveal">
+    <article class="entry">
       <div class="entry__meta">
-        <p class="mono">May 2026 to Aug 2026</p>
+        <p class="entry__date">May 2026 to Aug 2026</p>
         <p class="entry__org">Smart Circle International</p>
         <p class="dim">Newport Beach, CA</p>
-        <p class="entry__stack">LangGraph · Snowflake · Python</p>
+        <p class="entry__stack">LangGraph, Snowflake, Python</p>
       </div>
       <div class="entry__body">
         <h3>AI Engineer Intern</h3>
@@ -274,12 +255,12 @@ html.is-booting #rubber,html.is-booting .nav{opacity:1!important;transform:none!
       </div>
     </article>
 
-    <article class="entry reveal">
+    <article class="entry">
       <div class="entry__meta">
-        <p class="mono">Feb 2026 to May 2026</p>
+        <p class="entry__date">Feb 2026 to May 2026</p>
         <p class="entry__org">Nucleus AI</p>
         <p class="dim">Berkeley, CA</p>
-        <p class="entry__stack">RAG · pgvector · React</p>
+        <p class="entry__stack">RAG, pgvector, React</p>
       </div>
       <div class="entry__body">
         <h3>Co-Founder &amp; Technical Lead</h3>
@@ -298,12 +279,12 @@ html.is-booting #rubber,html.is-booting .nav{opacity:1!important;transform:none!
       </div>
     </article>
 
-    <article class="entry reveal">
+    <article class="entry">
       <div class="entry__meta">
-        <p class="mono">May 2023 to Aug 2024</p>
+        <p class="entry__date">May 2023 to Aug 2024</p>
         <p class="entry__org">DKP Photolens</p>
         <p class="dim">Irvine, CA</p>
-        <p class="entry__stack">pandas · Matplotlib</p>
+        <p class="entry__stack">pandas, Matplotlib</p>
       </div>
       <div class="entry__body">
         <h3>Founder &amp; Lead Engineer</h3>
@@ -324,17 +305,125 @@ html.is-booting #rubber,html.is-booting .nav{opacity:1!important;transform:none!
 <!-- ───────────────────────── PROJECTS ───────────────────────── -->
 <section class="section" id="projects">
   <div class="wrap">
-    <header class="section__head reveal">
-      <p class="section__num">03</p>
+    <header class="section__head">
       <h2 class="section__title">Projects</h2>
-      <p class="section__lede">Quantitative research tooling, and the machines I run it on.</p>
     </header>
 
-    <article class="entry reveal">
+    <article class="entry" id="covariance">
       <div class="entry__meta">
-        <p class="mono">Dec 2025</p>
-        <p class="entry__stack">Python · pandas · NumPy</p>
-        <a class="repo" href="https://github.com/bpatel1121/Quant_Fellowship_Project" target="_blank" rel="noopener">Repository <span aria-hidden="true">↗</span></a>
+        <p class="entry__date">Dec 2026</p>
+        <p class="entry__stack">Python, PyTorch, NumPy</p>
+        <a class="repo" href="https://github.com/bpatel1121/learned-covariance-shrinkage" target="_blank" rel="noopener">Code on GitHub</a>
+      </div>
+      <div class="entry__body">
+        <h3>Learned Covariance Shrinkage for Minimum-Variance Portfolios</h3>
+        <p>A minimum&#8209;variance portfolio is only as good as the covariance matrix behind it,
+        and the sample covariance is a poor one. Estimate it for 50 stocks from a year of daily
+        returns and the smallest eigenvalues are mostly noise, which matters because those are
+        the directions the optimizer leans on hardest. The standard fix is Ledoit&#8209;Wolf
+        nonlinear shrinkage: keep the sample eigenvectors and replace each eigenvalue with a
+        cleaned one from a formula. The formula is optimal under its assumptions, which are
+        stable markets, well&#8209;behaved returns, and very large N and T.</p>
+        <p>I kept the structure and learned the formula instead. A PyTorch network with about
+        1,200 parameters maps each sample eigenvalue, together with its rank and the ratio N/T,
+        to a cleaned one. The loss is next month&rsquo;s realized variance of the resulting
+        portfolio. That variance has a closed form in the cleaned eigenvalues, so training never
+        backpropagates through an eigendecomposition or a matrix inverse, and a full run takes a
+        few seconds on a laptop CPU.</p>
+        <p>Evaluation is walk&#8209;forward on 109 S&amp;P 500 stocks: train on 2006 to 2016, tune
+        on 2017 to 2019, and test once on 2020 to 2026. On the test period the learned portfolio
+        is <strong>2.0% less volatile</strong> than the Ledoit&#8209;Wolf one, 15.62% against
+        15.94% annualized, with lower realized risk in <strong>82%</strong> of monthly
+        rebalances. The 95% block&#8209;bootstrap interval on the volatility ratio is 0.934 to
+        0.994, which excludes 1, though not by a lot.</p>
+        <p>The figure is a separate experiment on the tuning period. It fixes 100 stocks and
+        varies how many days of history go into the estimate, retraining the network each time.
+        Drag toward N = T and the sample covariance&rsquo;s portfolio blows up, the finance
+        version of the double&#8209;descent peak. Keep going and you reach the region where my
+        estimator loses.</p>
+
+        <figure class="fig kappa" data-shrink>
+          <figcaption class="fig__title">Out-of-sample portfolio volatility against N/T, 100 stocks, 2017 to 2019</figcaption>
+
+          <label class="kelly__ctl kappa__ctl">
+            <span class="kelly__lab">Days of history <b data-out="T">252</b></span>
+            <input type="range" min="0" max="9" step="1" value="1" data-in="i"
+                   aria-label="Trading days of history used to estimate the covariance, longest first">
+          </label>
+
+          <div class="fig__legend">
+            <span><i class="sw sw--a"></i>Learned</span>
+            <span><i class="sw sw--b"></i>Ledoit&#8209;Wolf nonlinear</span>
+            <span><i class="sw sw--d"></i>Sample covariance</span>
+          </div>
+
+          <svg class="chart shrink__svg" viewBox="0 0 620 262" role="img" aria-labelledby="sh-t sh-d"
+               preserveAspectRatio="xMinYMin meet">
+            <title id="sh-t">Out-of-sample volatility of the minimum-variance portfolio against N over T for three covariance estimators</title>
+            <desc id="sh-d" data-desc>The sample covariance portfolio spikes above 100 percent volatility where the number of stocks equals the days of history. Ledoit-Wolf and the learned estimator stay near 10 percent, except that the learned estimator is worse at the peak and when there are more than about 1.5 stocks per day of history.</desc>
+            <g data-grid></g>
+            <path data-samp fill="none"/>
+            <path data-lw fill="none"/>
+            <path data-net fill="none"/>
+            <line data-cursor/>
+            <circle data-dots r="3"/>
+            <circle data-dotb r="3.5"/>
+            <circle data-dotr r="3.5"/>
+          </svg>
+
+          <dl class="kelly__read">
+            <div><dt>N / T</dt><dd data-out="q">0.40</dd></div>
+            <div><dt>Sample covariance</dt><dd data-out="s">11.22%</dd></div>
+            <div><dt>Ledoit&#8209;Wolf</dt><dd data-out="lw">9.46%</dd></div>
+            <div><dt>Learned</dt><dd data-out="net">9.17%</dd></div>
+          </dl>
+          <p class="kelly__verdict" data-out="verdict" role="status"></p>
+          <p class="kelly__nojs">Interactive chart needs JavaScript. With 252 days of history for
+          100 stocks the learned portfolio runs at 9.17% volatility against 9.46% for
+          Ledoit&#8209;Wolf and 11.22% for the sample covariance. At N = T the sample covariance
+          portfolio reaches 103%. With 63 days or fewer the learned estimator is worse than
+          Ledoit&#8209;Wolf.</p>
+
+          <details class="fig__table">
+            <summary>Show the 2020 to 2026 test results</summary>
+            <div class="table-wrap">
+              <table class="data">
+                <thead>
+                  <tr><th scope="col">Estimator</th><th scope="col">Tune 2017-2019</th><th scope="col">Test 2020-2026</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">Sample covariance</th><td class="vs">10.39%</td><td class="vs">16.65%</td></tr>
+                  <tr><th scope="row">Equal weight (1/N)</th><td class="vs">12.74%</td><td class="vs">19.80%</td></tr>
+                  <tr><th scope="row">Ledoit&#8209;Wolf linear</th><td class="vs">9.90%</td><td class="vs">15.95%</td></tr>
+                  <tr><th scope="row">Ledoit&#8209;Wolf nonlinear</th><td class="vs">9.81%</td><td class="vs">15.94%</td></tr>
+                  <tr class="hi"><th scope="row">Learned, mean of 5 seeds</th><td>9.57%</td><td>15.62%</td></tr>
+                </tbody>
+              </table>
+              <p class="fig__note">Annualized out-of-sample volatility of the minimum-variance portfolio, 50 stocks per window from a universe of 109. Lower is better.</p>
+            </div>
+          </details>
+        </figure>
+
+        <p>Two side questions had clean answers. Once tuned, the optimizer does not matter: SGD,
+        momentum, RMSprop and Adam all reach the same risk. What differs is the learning rate,
+        about 1 for SGD and about 10<sup>&minus;3</sup> for Adam. Scaling the loss by c moves
+        SGD&rsquo;s best rate by 1/c and leaves Adam&rsquo;s where it was, so the 1000&times; gap
+        is a units effect. Network size does not matter either. Nine width and depth settings
+        and five seeds land within 0.04 points of each other and learn the same eigenvalue map,
+        whose clearest difference from Ledoit&#8209;Wolf is a harder shrink on the
+        market&#8209;factor eigenvalue.</p>
+        <p class="caveat">The universe is today&rsquo;s surviving large caps, so the results carry
+        survivorship bias. Turnover and transaction costs are ignored. The gain over
+        Ledoit&#8209;Wolf is small, and with more than about 1.5 stocks per day of history the
+        learned estimator is the worse of the two.</p>
+      </div>
+    </article>
+
+    <article class="entry">
+      <div class="entry__meta">
+        <p class="entry__date">Dec 2025</p>
+        <p class="entry__stack">Python, pandas, NumPy</p>
+        <a class="repo" href="https://github.com/bpatel1121/Quant_Fellowship_Project" target="_blank" rel="noopener">Code on GitHub</a>
       </div>
       <div class="entry__body">
         <h3>Systematic QQQ Strategy &amp; Signal Library</h3>
@@ -415,7 +504,7 @@ html.is-booting #rubber,html.is-booting .nav{opacity:1!important;transform:none!
                   <tr class="hi"><th scope="row">Blind holdout 2022-2025</th><td>0.95</td><td class="vs">0.62</td><td>−17.4%</td><td class="vs">−34.0%</td><td class="vs">985</td></tr>
                 </tbody>
               </table>
-              <p class="fig__note">Holdout also: Calmar 0.756 vs 0.373 · annualized vol 14.1% vs 23.8% · average daily turnover 4.7%.</p>
+              <p class="fig__note">Holdout also: Calmar 0.756 vs 0.373, annualized vol 14.1% vs 23.8%, average daily turnover 4.7%.</p>
             </div>
           </details>
         </figure>
@@ -428,11 +517,11 @@ html.is-booting #rubber,html.is-booting .nav{opacity:1!important;transform:none!
       </div>
     </article>
 
-    <article class="entry reveal">
+    <article class="entry" id="factors">
       <div class="entry__meta">
-        <p class="mono">Jan 2026</p>
-        <p class="entry__stack">Python · pandas · NumPy</p>
-        <a class="repo" href="https://github.com/bpatel1121/vectorized-factor-research" target="_blank" rel="noopener">Repository <span aria-hidden="true">↗</span></a>
+        <p class="entry__date">Jan 2026</p>
+        <p class="entry__stack">Python, pandas, NumPy</p>
+        <a class="repo" href="https://github.com/bpatel1121/vectorized-factor-research" target="_blank" rel="noopener">Code on GitHub</a>
       </div>
       <div class="entry__body">
         <h3>Cross-Sectional Equity Factor Framework</h3>
@@ -459,11 +548,11 @@ html.is-booting #rubber,html.is-booting .nav{opacity:1!important;transform:none!
     </article>
 
 
-    <article class="entry reveal">
+    <article class="entry">
       <div class="entry__meta">
-        <p class="mono">Nov 2025</p>
-        <p class="entry__stack">Python · NumPy · Matplotlib</p>
-        <a class="repo" href="https://github.com/bpatel1121/kelly-betting-simulator" target="_blank" rel="noopener">Repository <span aria-hidden="true">↗</span></a>
+        <p class="entry__date">Nov 2025</p>
+        <p class="entry__stack">Python, NumPy, Matplotlib</p>
+        <a class="repo" href="https://github.com/bpatel1121/kelly-betting-simulator" target="_blank" rel="noopener">Code on GitHub</a>
       </div>
       <div class="entry__body">
         <h3>Kelly Criterion &amp; Position-Sizing Simulator</h3>
@@ -472,7 +561,7 @@ html.is-booting #rubber,html.is-booting .nav{opacity:1!important;transform:none!
         Drag the sliders below and watch the two curves come apart.</p>
 
         <figure class="fig kelly" data-kelly>
-          <figcaption class="fig__title">Even-money bet · 200 rounds · starting bankroll $100</figcaption>
+          <figcaption class="fig__title">Even-money bet, 200 rounds, starting bankroll $100</figcaption>
 
           <div class="kelly__controls">
             <label class="kelly__ctl">
@@ -528,65 +617,48 @@ html.is-booting #rubber,html.is-booting .nav{opacity:1!important;transform:none!
       </div>
     </article>
 
-    <article class="entry reveal">
+    <article class="entry">
       <div class="entry__meta">
-        <p class="mono">2026 (v1.0)</p>
-        <p class="entry__stack">Bash · Lua · QML · CI</p>
-        <a class="repo" href="https://github.com/bpatel1121/hyprland" target="_blank" rel="noopener">Repository <span aria-hidden="true">↗</span></a>
+        <p class="entry__date">2026 (v1.0)</p>
+        <p class="entry__stack">Bash, Lua, QML, CI</p>
+        <a class="repo" href="https://github.com/bpatel1121/hyprland" target="_blank" rel="noopener">Code on GitHub</a>
       </div>
       <div class="entry__body">
         <h3>hyprland: Multi-Theme Wayland Desktop Engine</h3>
         <p>One config, swappable skins. <span class="mono-inline">hyprland.lua</span> holds
         layout, keybinds, and behavior, and everything visual lives in
         <span class="mono-inline">themes/&lt;name&gt;/</span>. Switching themes repoints a single
-        relative symlink and <strong>seventeen surfaces</strong> follow: status bar, launcher,
-        notification center, volume OSD, terminal, editor colorscheme, cursor set, lock screen,
-        QML login greeter, and the rest. Themes are self&#8209;describing directories. A
-        <span class="mono-inline">theme.lua</span> declares its own identity through keys read
-        both by Lua at load and by shell scripts with <span class="mono-inline">sed</span>, so
-        the apply path has zero dependencies.</p>
-        <p>Two things in here are the actual engineering. The first is a compositor bug.
-        Hyprland&rsquo;s animated border gradient rotates once and freezes, a known upstream
-        regression lineage still broken on 0.56.2 even though the animation registers. I worked
-        around it with a userspace daemon that drives the rotation through live IPC evaluation,
-        lifecycle&#8209;managed so it starts only when the active theme asks for it and dies
-        with the compositor. The first version ticked ten times a second and made things worse:
-        every config write cancels in&#8209;flight animations, so it was clipping every
-        workspace slide. Correlating the failures against the daemon&rsquo;s schedule identified
-        the contention, and the fix was to slow the tick to once every two seconds and let the
-        compositor&rsquo;s own easing carry the motion.</p>
-        <p>The second is CI that encodes what debugging taught me. Beyond shellcheck and config
-        validation, the pipeline fails the build on any non&#8209;inset
-        <span class="mono-inline">box-shadow</span> or use of the
-        <span class="mono-inline">transparent</span> keyword in the stylesheets, because GTK3
-        composites an outer box&#8209;shadow past the rounded edge of a layer&#8209;shell
-        surface, and that is how black halos got into the bar twice. The rule exists so it
-        cannot happen a third time.</p>
+        symlink and <strong>seventeen surfaces</strong> follow, from the status bar and launcher
+        to the lock screen and login greeter.</p>
+        <p>Hyprland&rsquo;s animated border gradient rotates once and freezes, a known upstream
+        regression, so I drive the rotation from a userspace daemon over IPC. My first version
+        ticked ten times a second and made things worse: every config write cancels
+        in&#8209;flight animations, so it was clipping every workspace slide. The fix was to tick
+        once every two seconds and let the compositor&rsquo;s own easing carry the motion.</p>
+        <p>CI fails the build on any non&#8209;inset <span class="mono-inline">box-shadow</span>
+        or <span class="mono-inline">transparent</span> keyword in the stylesheets, because that
+        is how black halos got into the bar twice.</p>
       </div>
     </article>
 
-    <article class="entry reveal">
+    <article class="entry">
       <div class="entry__meta">
-        <p class="mono">2026 (v1.0)</p>
-        <p class="entry__stack">Bash · CI</p>
-        <a class="repo" href="https://github.com/bpatel1121/linux-setup" target="_blank" rel="noopener">Repository <span aria-hidden="true">↗</span></a>
+        <p class="entry__date">2026 (v1.0)</p>
+        <p class="entry__stack">Bash, CI</p>
+        <a class="repo" href="https://github.com/bpatel1121/linux-setup" target="_blank" rel="noopener">Code on GitHub</a>
       </div>
       <div class="entry__body">
         <h3>linux-setup: Idempotent Arch Provisioner</h3>
         <p>Setting up a machine the way you like it is a few hours of work you then repeat,
-        badly, from memory, the next time. This repo makes it one command and makes it
-        repeatable.</p>
-        <p>Package manifests are declarative, and installation retries per package so one bad
-        AUR build doesn&rsquo;t abort the run. Dotfiles are symlinked with timestamped backups
-        of anything already there, and the script refuses to clobber symlinks another repo owns.
-        Services and the firewall come up configured. There is an audit mode that diffs the live
-        machine against the repo in both directions and reports drift, including orphaned
-        packages, because the failure mode of a setup script is not the first run. It is the
-        machine slowly diverging from it over six months.</p>
+        badly, from memory, the next time. This repo makes it one command: declarative package
+        manifests that retry per package, dotfiles symlinked with timestamped backups, and
+        services and the firewall brought up configured. An audit mode diffs the live machine
+        against the repo in both directions and reports drift, because the real failure of a
+        setup script is the machine slowly diverging from it over six months.</p>
       </div>
     </article>
 
-    <div class="also reveal">
+    <div class="also">
       <p class="label">Also</p>
       <div class="also__body">
         <p>A <a href="https://github.com/bpatel1121/coinflip-risk-simulator" target="_blank" rel="noopener">coinflip risk simulator</a>,
@@ -606,12 +678,12 @@ html.is-booting #rubber,html.is-booting .nav{opacity:1!important;transform:none!
 </section>
 
 <!-- ───────────────────────── QUOTE II ───────────────────────── -->
-<section class="quote reveal" aria-label="Quotation">
+<section class="quote" aria-label="Quotation">
   <div class="wrap">
     <blockquote>
       <p>Fear isn&rsquo;t unpleasant, and safety isn&rsquo;t always pleasant. Anxiety is a
       feeling one gets when one challenges themselves.</p>
-      <footer class="quote__attr mono">Uoto <span class="dim">· <cite>100 Meters</cite></span></footer>
+      <footer class="quote__attr">Uoto, <cite>100 Meters</cite></footer>
     </blockquote>
   </div>
 </section>
@@ -619,12 +691,11 @@ html.is-booting #rubber,html.is-booting .nav{opacity:1!important;transform:none!
 <!-- ───────────────────────── BEYOND ───────────────────────── -->
 <section class="section" id="beyond">
   <div class="wrap">
-    <header class="section__head reveal">
-      <p class="section__num">04</p>
+    <header class="section__head">
       <h2 class="section__title">Beyond</h2>
     </header>
 
-    <div class="aside reveal">
+    <div class="aside">
       <p>Away from the work: chess, where I play the Danish Gambit as White and the Caro-Kann
       as Black. Two openings that want opposite things, which is most of why I keep both.</p>
       <p>Anime, mostly for the writing. The Uoto line further up the page is from
@@ -640,17 +711,16 @@ html.is-booting #rubber,html.is-booting .nav{opacity:1!important;transform:none!
 <!-- ───────────────────────── TOOLKIT ───────────────────────── -->
 <section class="section section--tight" id="toolkit">
   <div class="wrap">
-    <header class="section__head section__head--minor reveal">
+    <header class="section__head section__head--minor">
       <h2 class="section__title section__title--minor">Toolkit</h2>
     </header>
-    <dl class="skills reveal">
-      <div><dt>Languages</dt><dd>Python · C++ · Java · JavaScript · SQL · Bash · Lua</dd></div>
-      <div><dt>ML &amp; Scientific Computing</dt><dd>JAX · PyTorch · NumPy · SciPy · pandas · Matplotlib · CVXPY · CUDA · Jupyter</dd></div>
-      <div><dt>AI &amp; LLM</dt><dd>RAG · embeddings &amp; semantic search · MCP · LangGraph · agentic workflows · structured prompting · LLM evaluation &amp; observability</dd></div>
-      <div><dt>Data &amp; Infrastructure</dt><dd>PostgreSQL (pgvector) · Supabase · SQLite · Snowflake (Cortex) · Linux · Git</dd></div>
-      <div><dt>Systems</dt><dd>Arch Linux · Wayland/Hyprland · shell scripting · QML/Qt · systemd · IPC · GitHub Actions CI</dd></div>
-      <div><dt>Coursework</dt><dd>Real Analysis · Complex Analysis · Numerical Analysis · PDEs · Abstract Linear Algebra · Discrete Mathematics · Quantum Mechanics I &amp; II · Electromagnetism &amp; Optics · Statistical &amp; Thermal Physics · Analytic Mechanics · Instrumentation &amp; Advanced Experimentation Labs</dd></div>
-      <div><dt>Fall 2026</dt><dd>Abstract Algebra · Mathematical Methods for Optimization · Quantum Computing I <span class="dim">(in progress)</span></dd></div>
+    <dl class="skills">
+      <div><dt>Languages</dt><dd>Python, C++, Java, JavaScript, SQL, Bash, Lua</dd></div>
+      <div><dt>ML &amp; Scientific Computing</dt><dd>JAX, PyTorch, NumPy, SciPy, pandas, Matplotlib, CVXPY, CUDA, Jupyter</dd></div>
+      <div><dt>AI &amp; LLM</dt><dd>RAG, embeddings &amp; semantic search, MCP, LangGraph, agentic workflows, structured prompting, LLM evaluation &amp; observability</dd></div>
+      <div><dt>Data &amp; Infrastructure</dt><dd>PostgreSQL (pgvector), Supabase, SQLite, Snowflake (Cortex), Linux, Git</dd></div>
+      <div><dt>Systems</dt><dd>Arch Linux, Wayland/Hyprland, shell scripting, QML/Qt, systemd, IPC, GitHub Actions CI</dd></div>
+      <div><dt>Coursework</dt><dd>Real Analysis, Complex Analysis, Abstract Algebra, Abstract Linear Algebra, Numerical Analysis, PDEs, Discrete Mathematics, Statistical Computing (graduate), Data Structures &amp; Algorithms (Saddleback College), Quantum Mechanics I &amp; II, Quantum Computing, Particle Physics, Electromagnetism &amp; Optics, Statistical &amp; Thermal Physics, Analytic Mechanics, Instrumentation &amp; Advanced Experimentation Labs</dd></div>
     </dl>
   </div>
 </section>
@@ -660,19 +730,17 @@ html.is-booting #rubber,html.is-booting .nav{opacity:1!important;transform:none!
 <!-- ───────────────────────── FOOTER ───────────────────────── -->
 <footer class="footer" id="contact">
   <div class="wrap footer__inner">
-    <div class="reveal">
+    <div>
       <p class="footer__lede">Open to research collaborations, quantitative roles, and good problems.</p>
       <a class="footer__mail" href="mailto:brijpatel2106012@gmail.com">brijpatel2106012@gmail.com</a>
     </div>
-    <nav class="footer__links reveal" aria-label="Elsewhere">
+    <nav class="footer__links" aria-label="Elsewhere">
       <a href="https://github.com/bpatel1121" target="_blank" rel="noopener">GitHub</a>
       <a href="https://www.linkedin.com/in/brijpatel21" target="_blank" rel="noopener">LinkedIn</a>
       <a href="mailto:brijpatel2106012@gmail.com">Email</a>
     </nav>
-    <p class="footer__fine dim reveal">
-      <span>&copy; <span id="year">2026</span> Brij Patel</span>
-      <span class="footer__dot">·</span>
-      <span>Berkeley, CA</span>
+    <p class="footer__fine dim">
+      &copy; <span id="year">2026</span> Brij Patel, Irvine, CA
     </p>
   </div>
 </footer>
@@ -681,6 +749,6 @@ html.is-booting #rubber,html.is-booting .nav{opacity:1!important;transform:none!
 <div class="edge edge--top" aria-hidden="true"></div>
 <div class="edge edge--bot" aria-hidden="true"></div>
 
-<script src="main.js?v=2"></script>
+<script src="main.js?v=3"></script>
 </body>
 </html>

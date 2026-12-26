@@ -4,15 +4,13 @@
 
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* --- boot + hero entrance ------------------------------------------ */
+  /* --- boot: the page settles once on load, nothing else animates in -- */
   const root = document.documentElement;
   const boot = () => {
     root.classList.remove('is-booting');
     root.classList.add('is-booted');
-    document.querySelectorAll('.anim, .hero__name, .hero__eyebrow, .hero__glow')
-      .forEach(el => el.classList.add('is-in'));
   };
-  // wait for webfonts so the name does not rise, swap, and jump
+  // wait for webfonts so the text does not appear, swap, and jump
   if (document.fonts && document.fonts.ready) {
     Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 900))])
       .then(() => requestAnimationFrame(boot));
@@ -20,30 +18,8 @@
     requestAnimationFrame(boot);
   }
 
-  /* --- reveal on scroll --------------------------------------------- */
-  const revealables = document.querySelectorAll('.reveal');
-  if (reduced || !('IntersectionObserver' in window)) {
-    revealables.forEach(el => el.classList.add('is-in'));
-  } else {
-    const io = new IntersectionObserver((entries, obs) => {
-      entries.forEach(e => {
-        if (!e.isIntersecting) return;
-        e.target.classList.add('is-in');
-        obs.unobserve(e.target);
-      });
-    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.08 });
-
-    // stagger siblings inside the same container
-    revealables.forEach(el => {
-      const sibs = el.parentElement ? [...el.parentElement.children].filter(c => c.classList.contains('reveal')) : [];
-      if (sibs.length > 1) el.style.setProperty('--d', Math.min(sibs.indexOf(el), 4));
-      io.observe(el);
-    });
-  }
-
-  /* --- nav state, scrollspy, progress ------------------------------- */
+  /* --- nav state, scrollspy ----------------------------------------- */
   const nav = document.getElementById('nav');
-  const bar = document.getElementById('progress-bar');
   const links = [...document.querySelectorAll('.nav__links a')];
   const targets = links
     .filter(a => a.getAttribute('href').startsWith('#'))
@@ -55,9 +31,6 @@
     const y = window.scrollY;
 
     nav.classList.toggle('is-stuck', y > 24);
-
-    const max = document.documentElement.scrollHeight - innerHeight;
-    if (bar) bar.style.width = (max > 0 ? Math.min(y / max, 1) * 100 : 0) + '%';
 
     const line = y + innerHeight * 0.32;
     let current = null;
@@ -73,17 +46,6 @@
     requestAnimationFrame(onScroll);
   }, { passive: true });
   onScroll();
-
-  /* --- hero glow follows the pointer (desktop, motion allowed) ------ */
-  const glow = document.querySelector('.hero__glow');
-  if (glow && !reduced && matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    const hero = document.querySelector('.hero');
-    hero.addEventListener('pointermove', e => {
-      const r = hero.getBoundingClientRect();
-      glow.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%');
-      glow.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%');
-    }, { passive: true });
-  }
 
   /* --- scroll-edge bounce -------------------------------------------- */
   /* Past the top or bottom, the page gives a little. How much depends on
@@ -370,6 +332,87 @@
 
     slider.max = pts.length - 1;
     slider.value = 0;
+    slider.addEventListener('input', draw);
+    draw();
+  }
+
+  /* --- covariance N/T explorer ----------------------------------------- */
+  /* results/qsweep.csv in the learned-covariance-shrinkage repo: N = 100 stocks,
+     tuning period 2017-2019, network retrained at every T. Values are annualized
+     out-of-sample volatility as a fraction. Regenerate from the CSV to update. */
+  const shr = document.querySelector('[data-shrink]');
+  if (shr) {
+    /* [T, sample, ledoitWolfNonlinear, learned], longest history first */
+    const SWEEP = [
+      [504, 0.103824, 0.097340, 0.093963],
+      [252, 0.112170, 0.094638, 0.091702],
+      [160, 0.148664, 0.097951, 0.094327],
+      [126, 0.191713, 0.100764, 0.097221],
+      [110, 0.290283, 0.101529, 0.097196],
+      [100, 1.026504, 0.142503, 0.179589],
+      [90, 0.255370, 0.101405, 0.098902],
+      [80, 0.184657, 0.101834, 0.099042],
+      [63, 0.138725, 0.103140, 0.144499],
+      [50, 0.119556, 0.100145, 0.128881]
+    ];
+    const N = 100;
+    const X0 = 54, X1 = 606, Y0 = 14, Y1 = 208;
+    const QMAX = 2.1, LY0 = Math.log10(0.08), LY1 = Math.log10(1.2);
+    const sx = q => X0 + (X1 - X0) * q / QMAX;
+    const sy = v => Y1 - (Y1 - Y0) * (Math.log10(v) - LY0) / (LY1 - LY0);
+
+    const q = n => shr.querySelector('[data-' + n + ']');
+    const slider = shr.querySelector('[data-in="i"]');
+    const o = {};
+    shr.querySelectorAll('[data-out]').forEach(el => o[el.dataset.out] = el);
+
+    let grid = '';
+    for (const t of [0.5, 1, 1.5, 2]) {
+      const x = sx(t).toFixed(1);
+      grid += `<line x1="${x}" y1="${Y0}" x2="${x}" y2="${Y1}"/>` +
+              `<text class="c-tick" x="${x}" y="${Y1 + 20}">${t}</text>`;
+    }
+    for (const v of [0.1, 0.2, 0.5, 1]) {
+      const y = sy(v).toFixed(1);
+      grid += `<line x1="${X0}" y1="${y}" x2="${X1}" y2="${y}"/>` +
+              `<text class="c-tick" x="${X0 - 8}" y="${(+y + 3.5).toFixed(1)}" style="text-anchor:end">${v * 100}%</text>`;
+    }
+    grid += `<text class="c-tick" x="${(sx(1) + 8).toFixed(1)}" y="${Y0 + 10}" style="text-anchor:start">N = T</text>` +
+            `<text class="c-tick" x="${X0}" y="${Y1 + 42}" style="text-anchor:start">stocks per day of history, N / T</text>`;
+    q('grid').innerHTML = grid;
+
+    const line = col => SWEEP.map((p, i) =>
+      (i ? 'L' : 'M') + sx(N / p[0]).toFixed(1) + ' ' + sy(p[col]).toFixed(1)).join('');
+    q('samp').setAttribute('d', line(1));
+    q('lw').setAttribute('d', line(2));
+    q('net').setAttribute('d', line(3));
+
+    const pct = v => (v >= 1 ? (v * 100).toFixed(0) : (v * 100).toFixed(2)) + '%';
+
+    const draw = () => {
+      const [T, s, lw, net] = SWEEP[+slider.value];
+      const x = sx(N / T).toFixed(1);
+      o.T.textContent = T;
+      o.q.textContent = (N / T).toFixed(2);
+      o.s.textContent = pct(s);
+      o.lw.textContent = pct(lw);
+      o.net.textContent = pct(net);
+      o.net.classList.toggle('is-neg', net > lw);
+
+      q('cursor').setAttribute('x1', x); q('cursor').setAttribute('x2', x);
+      q('cursor').setAttribute('y1', Y0); q('cursor').setAttribute('y2', Y1);
+      [['dots', s], ['dotb', lw], ['dotr', net]].forEach(([n, v]) => {
+        q(n).setAttribute('cx', x); q(n).setAttribute('cy', sy(v).toFixed(1));
+      });
+
+      o.verdict.textContent =
+        T === N ? `At N = T the sample covariance portfolio blows up to ${pct(s)} volatility. Shrinkage removes most of the peak, but the learned estimator handles it worse than Ledoit-Wolf, ${pct(net)} against ${pct(lw)}.`
+        : net < lw ? `With ${T} days of history for ${N} stocks, the learned portfolio runs at ${pct(net)} volatility against ${pct(lw)} for Ledoit-Wolf, ${((1 - net / lw) * 100).toFixed(1)}% lower. The sample covariance is at ${pct(s)}.`
+        : `With only ${T} days of history for ${N} stocks, the learned estimator loses: ${pct(net)} against ${pct(lw)} for Ledoit-Wolf. Past about N = 1.5 T the formula is the better choice.`;
+      q('desc').textContent = o.verdict.textContent;
+    };
+
+    slider.max = SWEEP.length - 1;
     slider.addEventListener('input', draw);
     draw();
   }
