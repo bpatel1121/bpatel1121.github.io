@@ -392,7 +392,7 @@ strong { font-weight: 500; color: var(--ink); }
 }
 .strip__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));   /* four facts sit in one row on desktop */
   gap: clamp(1.75rem, 4vw, 3rem);
 }
 .strip__item p:last-child { font-size: .96rem; color: var(--ink-2); line-height: 1.62; }
@@ -980,6 +980,8 @@ html.is-theming, html.is-theming body, html.is-theming *:not(.progress span) {
   vertical-align: bottom;
   padding-bottom: .24em;
   margin-bottom: -.24em;
+  padding-top: .08em;      /* headroom: at line-height .94 the mask shaved the tops of B, P and the i/j dots in Chrome */
+  margin-top: -.08em;
 }
 .hero__name .w > i {
   display: inline-block;

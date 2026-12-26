@@ -38,7 +38,7 @@ against its own background.
   window lengths, N=100 stocks, copied from `results/qsweep.csv` in the
   learned-covariance-shrinkage repo. Rerun that repo and paste the rows back in to update.
 
-**Cache busting.** Assets load as `styles.css?v=4` and `main.js?v=4`. GitHub Pages
+**Cache busting.** Assets load as `styles.css?v=5` and `main.js?v=5`. GitHub Pages
 caches CSS and JS for ten minutes, which can leave a stale stylesheet against fresh
 HTML. Bump both numbers when either file changes.
 
